@@ -7,6 +7,14 @@ Versions and releases are created only at the owner's explicit request.
 
 ### Added
 
+- A [watchdog guide and script](scripts/node/watchdog/README.md) — the
+  rank-0 coordinated-recovery watchdog (`tp4-watchdog.sh`) is now tracked in
+  the repository, including the hardened trigger semantics: ranks whose state
+  cannot be queried over SSH are never a restart trigger (unknown state is
+  not evidence of death); restarts require a positively observed dead
+  container on two consecutive polls or a sustained `/health` failure, with
+  pre-restart evidence capture of all four ranks.
+2e03c74 (feat(watchdog): track the rank-0 coordinated-recovery watchdog with hardened triggers)
 - An [E38 MLA preparation report](docs/benchmarks/experiments/2026-10-01-e38-mla-prep.md)
   and portable extract record 48 native diagnostic requests and four-rank profiles
   of the unchanged E36 engine. Independent review gives NO-GO to prototype:
