@@ -52,3 +52,7 @@ scripts/mirror-private-terms.txt
 /scripts/mirror-snapshot.sh
 /scripts/mirror-allow.txt
 /scripts/mirror-private-terms.example
+
+# site-local cluster.env backups
+cluster.env.bak*
+)
